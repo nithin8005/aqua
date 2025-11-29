@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dealer Page Preview - Prakruthi Aqua Admin</title>
+    <meta
+      name="description"
+      content="Preview dealer page products exactly as they appear to dealers."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <p>Internal use only — manage dealer approvals securely</p>
+        <div class="topbar-actions">
+          <a href="mailto:hello@prakruthiaqua.in">Support inbox</a>
+          <span>•</span>
+          <a href="index.html">Back to site</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand">
+          <img src="assets/logo.jpg" alt="Prakruthi Aqua logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Prakruthi Aqua</span>
+            <span class="brand-tagline">Admin dashboard</span>
+          </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="admin-dashboard.html">Dashboard</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="admin-preview.html">Dealer page preview</a></li>
+          <li><a href="admin.html#notifications">Notifications</a></li>
+          <li><a href="admin-orders.html">Dealer Orders</a></li>
+          <li class="nav-logout-item" id="navLogoutItem" style="display: none;">
+            <button class="btn btn-logout-nav" id="adminLogoutBtn" type="button">Logout</button>
+          </li>
+        </ul>
+        <div class="nav-auth-buttons">
+          <button class="btn btn-nav btn-login" id="adminLoginBtn" style="display: none;" type="button">Login</button>
+          <a class="btn btn-nav" href="admin-preview.html">Manage Products</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" id="products-admin">
+        <div class="container">
+          <div id="productsAdminContainer" style="display: none;"></div>
+          
+          <!-- Add New Product Form -->
+          <div class="add-product-section" style="background: #ffffff; padding: 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <div>
+                <h3 style="margin: 0; color: #0f172a; font-size: 1.5rem;">Add New Product</h3>
+                <p style="margin: 0.5rem 0 0 0; color: #64748b; font-size: 0.9rem;">Create a new product that will appear on the dealer page</p>
+              </div>
+              <button class="btn" id="toggleAddProductForm" type="button" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                <span id="toggleFormText">+ Add Product</span>
+              </button>
+            </div>
+            
+            <form id="addProductForm" style="display: none; background: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-field">
+                  <label for="newProductName" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Product Name *</label>
+                  <input type="text" id="newProductName" name="name" placeholder="e.g., Breath Easy" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;" />
+                </div>
+                <div class="form-field">
+                  <label for="newProductCategory" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Category *</label>
+                  <select id="newProductCategory" name="category" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;">
+                    <option value="">Select category</option>
+                    <option value="Medicine">Medicine</option>
+                    <option value="Fish Food">Fish Food</option>
+                    <option value="Birds Food">Birds Food</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="newProductPrice" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Price (₹) *</label>
+                  <input type="number" id="newProductPrice" name="price" placeholder="90.00" step="0.01" min="0" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;" />
+                </div>
+                <div class="form-field">
+                  <label for="newProductDiscount" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Discount (%)</label>
+                  <input type="number" id="newProductDiscount" name="discount" placeholder="10" step="1" min="0" max="100" value="0" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;" />
+                </div>
+                <div class="form-field">
+                  <label for="newProductMinOrder" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Minimum Order *</label>
+                  <input type="number" id="newProductMinOrder" name="minOrder" placeholder="50" step="1" min="1" value="50" required style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;" />
+                </div>
+                <div class="form-field">
+                  <label for="newProductStock" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Stock Quantity</label>
+                  <input type="number" id="newProductStock" name="stock" placeholder="1000" step="1" min="0" value="1000" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;" />
+                </div>
+              </div>
+              <div class="form-field" style="margin-bottom: 1rem;">
+                <label for="newProductDescription" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a;">Description</label>
+                <textarea id="newProductDescription" name="description" rows="3" placeholder="Product description (optional)" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; resize: vertical;"></textarea>
+              </div>
+              <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" id="cancelAddProduct" style="background: #f1f5f9; color: #0f172a;">Cancel</button>
+                <button type="submit" class="btn" id="submitAddProduct" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                  <span id="submitButtonText">Add Product</span>
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="admin-preview">
+            <h3>Dealer page preview</h3>
+            <p>Live data exactly as the dealer portal displays it.</p>
+            <div id="productsPreviewContainer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Prakruthi Aqua Products • Admin console</p>
+        <p class="footer-links">
+          <a href="index.html">Public site</a>
+          <span>•</span>
+          <a href="dealer.html">Dealer portal</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Admin Auth Modal for Login/Signup -->
+    <div class="auth-modal" id="adminAuthModal" aria-hidden="true">
+      <div class="auth-modal__backdrop" data-close-admin-modal></div>
+      <div class="auth-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adminAuthModalTitle">
+        <button class="auth-modal__close" id="adminAuthClose" aria-label="Close admin login modal">&times;</button>
+        <div class="auth-modal__header">
+          <p class="pill">Admin access</p>
+          <h3 id="adminAuthModalTitle">Login or sign up to continue</h3>
+          <p>Secure admin access to manage dealer approvals and products.</p>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-admin-auth-tab="login" type="button" role="tab" aria-selected="true">
+            Login
+          </button>
+          <button class="auth-tab" data-admin-auth-tab="signup" type="button" role="tab" aria-selected="false">
+            Sign up
+          </button>
+        </div>
+        <form class="auth-form active" id="adminLoginForm">
+          <label>
+            Email
+            <input type="email" name="identifier" placeholder="admin@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter your password" required />
+          </label>
+          <button type="submit" class="btn btn-block">Login & Continue</button>
+        </form>
+        <form class="auth-form" id="adminSignupForm">
+          <label>
+            Full name
+            <input type="text" name="fullName" placeholder="Admin name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="admin@example.com" required />
+          </label>
+          <label>
+            Create password
+            <input type="password" name="newPassword" placeholder="Choose a strong password" required />
+          </label>
+          <label>
+            Registration Key
+            <input type="password" name="registrationKey" placeholder="Enter admin registration key" required />
+            <small style="color: #64748b; font-size: 0.85rem;">Contact system administrator for the registration key</small>
+          </label>
+          <button type="submit" class="btn btn-block">Sign up & Continue</button>
+        </form>
+        <p class="auth-status" id="adminAuthStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Admin Logout Confirmation Modal -->
+    <div class="logout-modal" id="adminLogoutModal" aria-hidden="true">
+      <div class="logout-modal__backdrop" data-close-admin-logout-modal></div>
+      <div class="logout-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adminLogoutModalTitle">
+        <div class="logout-modal__header">
+          <h3 id="adminLogoutModalTitle">Logout Confirmation</h3>
+        </div>
+        <div class="logout-modal__content">
+          <p>Are you sure you want to logout?</p>
+        </div>
+        <div class="logout-modal__actions">
+          <button type="button" class="btn btn-secondary" id="adminLogoutCancelBtn">Cancel</button>
+          <button type="button" class="btn" id="adminLogoutConfirmBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase Configuration - Update these values when deploying -->
+    <script>
+      // Set your Supabase credentials here:
+      window.__SUPABASE_URL = 'https://wgknnkxfgmkfgwapmnlp.supabase.co';
+      window.__SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indna25ua3hmZ21rZmd3YXBtbmxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NDI5ODMsImV4cCI6MjA3OTExODk4M30.65dzy4NY6nN6SU2NXQeu5WhPkby4zig9rUAFCBc7UTo';
+    </script>
+    <!-- Load Supabase library first -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+

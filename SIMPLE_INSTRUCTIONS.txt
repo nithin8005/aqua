@@ -1,0 +1,96 @@
+═══════════════════════════════════════════════════════════════
+  EASIEST WAY TO SETUP SUPABASE FOR YOUR CLIENT
+═══════════════════════════════════════════════════════════════
+
+📋 WHAT YOUR CLIENT NEEDS TO DO (3 STEPS):
+
+───────────────────────────────────────────────────────────────
+STEP 1: CREATE SUPABASE ACCOUNT (5 minutes)
+───────────────────────────────────────────────────────────────
+
+1. Go to: https://supabase.com
+2. Click "Start your project"
+3. Sign up (use GitHub - it's fastest)
+4. Click "New Project"
+5. Fill in:
+   - Name: Prakruthi (or any name)
+   - Password: (create one, save it!)
+   - Region: Choose closest
+6. Click "Create new project"
+7. Wait 2 minutes
+
+───────────────────────────────────────────────────────────────
+STEP 2: SETUP DATABASE (2 minutes)
+───────────────────────────────────────────────────────────────
+
+1. In Supabase, click "SQL Editor" (left menu)
+2. Click "New query"
+3. Open the file: supabase-setup.sql
+4. Copy ALL the text from that file
+5. Paste into SQL Editor
+6. Click "Run" button
+7. Wait for "Success" message
+
+───────────────────────────────────────────────────────────────
+STEP 3: UPDATE CREDENTIALS (3 minutes)
+───────────────────────────────────────────────────────────────
+
+METHOD A - EASIEST (If you have VS Code or any code editor):
+
+1. Open project folder in VS Code
+2. Press: Ctrl+Shift+H
+3. Find: https://wgknnkxfgmkfgwapmnlp.supabase.co
+4. Replace with: YOUR Project URL (from Supabase Settings → API)
+5. Click "Replace All"
+6. Find: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indna25ua3hmZ21rZmd3YXBtbmxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NDI5ODMsImV4cCI6MjA3OTExODk4M30.65dzy4NY6nN6SU2NXQeu5WhPkby4zig9rUAFCBc7UTo
+7. Replace with: YOUR anon key (from Supabase Settings → API)
+8. Click "Replace All"
+9. Save all files
+
+METHOD B - MANUAL (If no code editor):
+
+Update these 11 files one by one:
+- index.html
+- dealer.html
+- dealer-cart.html
+- dealer-dashboard.html
+- dealer-orders.html
+- dealer-notifications.html
+- dealer-products.html
+- admin.html
+- admin-dashboard.html
+- admin-orders.html
+- admin-preview.html
+
+In each file, find:
+  window.__SUPABASE_URL = 'https://wgknnkxfgmkfgwapmnlp.supabase.co';
+  window.__SUPABASE_ANON_KEY = 'eyJhbGci...';
+
+Replace with YOUR values from Supabase Settings → API
+
+───────────────────────────────────────────────────────────────
+HOW TO GET YOUR CREDENTIALS:
+───────────────────────────────────────────────────────────────
+
+1. In Supabase dashboard
+2. Click Settings (⚙️ icon, bottom left)
+3. Click "API"
+4. Copy:
+   - Project URL (first box)
+   - anon public key (second box)
+
+───────────────────────────────────────────────────────────────
+TEST IT WORKS:
+───────────────────────────────────────────────────────────────
+
+1. Open dealer.html in browser
+2. Press F12 (opens console)
+3. Look for: "Supabase initialized successfully" ✅
+4. If errors → Check credentials again
+
+───────────────────────────────────────────────────────────────
+✅ DONE! That's it!
+───────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+

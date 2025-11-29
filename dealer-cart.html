@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Prakruthi Aqua Dealer Portal</title>
+    <meta
+      name="description"
+      content="Shopping cart and order placement for Prakruthi Aqua dealer portal."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dealer-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <p>Partner with Prakruthi Aqua Products • Fast delivery across India</p>
+        <div class="topbar-actions">
+          <a href="tel:9036993371">Call 9036993371</a>
+          <span>•</span>
+          <a href="https://wa.me/919036993371" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand">
+          <img src="assets/logo.jpg" alt="Prakruthi Aqua logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Prakruthi Aqua</span>
+            <span class="brand-tagline">Official Dealer Network</span>
+          </div>
+        </div>
+        <ul class="nav-quick-links" id="navQuickLinks">
+          <li><a href="dealer-products.html">📦 Product Catalog</a></li>
+          <li><a href="dealer-cart.html">🛒 Cart</a></li>
+          <li><a href="dealer-cart.html#place-order">Place Order</a></li>
+        </ul>
+        <ul class="nav-links" id="navLinks">
+          <!-- Dealer Profile Section (shown when logged in) -->
+          <li class="dealer-profile-section" id="dealerProfileSection" style="display: none;">
+            <div class="dealer-profile-card">
+              <div class="dealer-profile-header">
+                <div class="dealer-profile-avatar">
+                  <span id="dealerProfileInitials">U</span>
+                </div>
+                <div class="dealer-profile-info">
+                  <h4 class="dealer-profile-name" id="dealerProfileName">User Name</h4>
+                  <p class="dealer-profile-email" id="dealerProfileEmail">user@example.com</p>
+                </div>
+              </div>
+              <div class="dealer-profile-details">
+                <div class="dealer-profile-detail-item">
+                  <span class="dealer-profile-label">Phone:</span>
+                  <span class="dealer-profile-value" id="dealerProfilePhone">+91 00000 00000</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="dealer.html">Home</a></li>
+          <li><a href="dealer-dashboard.html">Dashboard</a></li>
+          <li><a href="dealer-orders.html">My Orders</a></li>
+          <li><a href="dealer-notifications.html">Notifications <span class="notification-badge" id="navNotificationCount" style="display: none;">0</span></a></li>
+          <li><a href="dealer.html#categories">Product Categories</a></li>
+          <li><a href="dealer.html#contact">Contact</a></li>
+          <li><a href="dealer.html">Dealer</a></li>
+          <li class="nav-logout-item" id="navLogoutItem" style="display: none;">
+            <button class="btn btn-logout-nav" id="dealerLogoutBtn" type="button">Logout</button>
+          </li>
+        </ul>
+        <div class="nav-auth-buttons">
+          <button class="btn btn-nav btn-login" id="dealerLoginBtn" style="display: none;" type="button">Login</button>
+          <a class="btn btn-nav" href="https://prakruthiaqua.in/" target="_blank" rel="noopener noreferrer"
+            >Main Store</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="dealer-section dealer-section-alt" id="cart">
+        <div class="container">
+          <h2 class="section-title">Shopping Cart</h2>
+          <div class="cart-container" id="cartContainer">
+            <div class="cart-items" id="cartItems">
+              <p>Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+              <p class="cart-total">Total: <span id="cartTotal">₹0.00</span></p>
+            </div>
+          </div>
+          <div class="order-form-container" id="place-order">
+            <h3>Place Order</h3>
+            <p class="payment-info" style="margin-bottom: 1.5rem; padding: 1rem; background: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 0.5rem; color: #0f172a; font-size: 0.9rem;">
+              <strong>💳 Payment Required:</strong> You will be redirected to Razorpay payment gateway to complete your order payment securely.
+            </p>
+            <form class="form" id="orderForm" onsubmit="return false;">
+              <div class="form-field">
+                <label for="dealerName">Your Name</label>
+                <input type="text" id="dealerName" name="dealerName" placeholder="Enter your name" required />
+              </div>
+              <div class="form-field">
+                <label for="dealerPhone">Phone Number</label>
+                <input type="tel" id="dealerPhone" name="dealerPhone" placeholder="9036XXXXXX" required />
+              </div>
+              <div class="form-field">
+                <label for="dealerAddress">Delivery Address</label>
+                <textarea id="dealerAddress" name="dealerAddress" rows="3" placeholder="Enter complete delivery address" required></textarea>
+              </div>
+              <button type="submit" class="btn">Place Order & Pay</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>
+          © <span id="year"></span> Prakruthi Aqua Products — Dealer Portal.
+        </p>
+        <p class="footer-links">
+          <a href="https://prakruthiaqua.in/" target="_blank" rel="noopener noreferrer">Main Website</a>
+          <span>•</span>
+          <a href="dealer.html#contact">Become a Dealer</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Auth Modal for Login/Signup -->
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+      <div class="auth-modal__backdrop" data-close-modal></div>
+      <div class="auth-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <button class="auth-modal__close" id="authClose" aria-label="Close login modal">&times;</button>
+        <div class="auth-modal__header">
+          <p class="pill">Dealer portal access</p>
+          <h3 id="authModalTitle">Login or sign up to continue</h3>
+          <p>Secure your access before entering the wholesale-only dealer area.</p>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="login" type="button" role="tab" aria-selected="true">
+            Login
+          </button>
+          <button class="auth-tab" data-auth-tab="signup" type="button" role="tab" aria-selected="false">
+            Sign up
+          </button>
+        </div>
+        <form class="auth-form active" id="loginForm">
+          <label>
+            Email / Mobile
+            <input type="text" name="identifier" placeholder="you@example.com / 90369933..." required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter your password" required />
+          </label>
+        <button type="submit" class="btn btn-block">Login & Continue</button>
+        <button type="button" class="btn btn-secondary btn-block auth-resync" data-auth-resync="login">
+          Refresh status
+        </button>
+        </form>
+        <form class="auth-form" id="signupForm">
+          <label>
+            Full name
+            <input type="text" name="fullName" placeholder="Store owner / representative" required />
+          </label>
+          <label>
+            Business email
+            <input type="email" name="email" placeholder="dealer@yourstore.com" required />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" placeholder="+91 90369 93371" required />
+          </label>
+          <label>
+            Create password
+            <input type="password" name="newPassword" placeholder="Choose a strong password" required />
+          </label>
+          <button type="submit" class="btn btn-block">Sign up & Continue</button>
+          <button type="button" class="btn btn-secondary btn-block auth-resync" data-auth-resync="signup">
+            Refresh status
+          </button>
+        </form>
+        <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+        <button type="button" class="btn btn-block auth-continue" id="authContinue" hidden>
+          Enter dealer portal
+        </button>
+      </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal" id="logoutModal" aria-hidden="true">
+      <div class="logout-modal__backdrop" data-close-logout-modal></div>
+      <div class="logout-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+        <div class="logout-modal__header">
+          <h3 id="logoutModalTitle">Logout Confirmation</h3>
+        </div>
+        <div class="logout-modal__content">
+          <p>Are you sure you want to logout?</p>
+        </div>
+        <div class="logout-modal__actions">
+          <button type="button" class="btn btn-secondary" id="logoutCancelBtn">Cancel</button>
+          <button type="button" class="btn" id="logoutConfirmBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase Configuration - Update these values when deploying -->
+    <script>
+      // Set your Supabase credentials here:
+      window.__SUPABASE_URL = 'https://wgknnkxfgmkfgwapmnlp.supabase.co';
+      window.__SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indna25ua3hmZ21rZmd3YXBtbmxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NDI5ODMsImV4cCI6MjA3OTExODk4M30.65dzy4NY6nN6SU2NXQeu5WhPkby4zig9rUAFCBc7UTo';
+    </script>
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+

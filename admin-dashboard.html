@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Prakruthi Aqua</title>
+    <meta
+      name="description"
+      content="Admin dashboard for Prakruthi Aqua Products – manage dealers, orders, and products."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <p>Internal use only — manage dealer approvals securely</p>
+        <div class="topbar-actions">
+          <a href="mailto:hello@prakruthiaqua.in">Support inbox</a>
+          <span>•</span>
+          <a href="index.html">Back to site</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand">
+          <img src="assets/logo.jpg" alt="Prakruthi Aqua logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Prakruthi Aqua</span>
+            <span class="brand-tagline">Admin Dashboard</span>
+          </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html"></a></li>
+          <li><a class="active" href="admin-dashboard.html">📊 Dashboard</a></li>
+          <li><a href="admin.html#requests">Dealer Requests</a></li>
+          <li><a href="admin-preview.html">Products</a></li>
+          <li><a href="admin-orders.html">Orders</a></li>
+          <li><a href="admin.html">Admin Portal</a></li>
+          <li class="nav-logout-item" id="navLogoutItem" style="display: none;">
+            <button class="btn btn-logout-nav" id="adminLogoutBtn" type="button">Logout</button>
+          </li>
+        </ul>
+        <div class="nav-auth-buttons">
+          <button class="btn btn-nav btn-login" id="adminLoginBtn" style="display: none;" type="button">Login</button>
+          <a class="btn btn-nav" href="admin-preview.html">Manage Products</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section admin-hero">
+        <div class="container">
+          <p class="pill">Admin Portal</p>
+          <h1>Admin Dashboard</h1>
+          <p>Overview of dealers, orders, products, and system statistics</p>
+        </div>
+      </section>
+
+      <section class="section dealer-section">
+        <div class="container">
+          <!-- Statistics Cards -->
+          <div class="admin-metrics" id="adminStats">
+            <div class="admin-metric-card">
+              <strong id="totalDealers">0</strong>
+              <span>Total Dealers</span>
+            </div>
+            <div class="admin-metric-card">
+              <strong id="pendingRequests">0</strong>
+              <span>Pending Requests</span>
+            </div>
+            <div class="admin-metric-card">
+              <strong id="totalOrders">0</strong>
+              <span>Total Orders</span>
+            </div>
+            <div class="admin-metric-card">
+              <strong id="totalRevenue">₹0.00</strong>
+              <span>Revenue</span>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="dashboard-section">
+            <h2>Recent Orders</h2>
+            <div class="dashboard-card" id="recentOrders">
+              <p>Loading recent orders...</p>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="dashboard-section">
+            <h2>Recent Activity</h2>
+            <div class="dashboard-card" id="recentActivity">
+              <p>Loading recent activity...</p>
+            </div>
+          </div>
+
+          <!-- Dealer Statistics -->
+          <div class="dashboard-section">
+            <h2>Dealer Statistics</h2>
+            <div class="dashboard-card" id="dealerStats">
+              <p>Loading dealer statistics...</p>
+            </div>
+          </div>
+
+          <!-- Order Statistics -->
+          <div class="dashboard-section">
+            <h2>Order Statistics</h2>
+            <div class="dashboard-card" id="orderStats">
+              <p>Loading order statistics...</p>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dashboard-section">
+            <h2>Quick Actions</h2>
+            <div class="dashboard-actions">
+              <a href="admin.html#requests" class="btn">Review Requests</a>
+              <a href="admin-preview.html" class="btn btn-secondary">Manage Products</a>
+              <a href="admin-orders.html" class="btn btn-outline">View Orders</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Prakruthi Aqua Products • Admin console</p>
+        <p class="footer-links">
+          <a href="index.html">Public site</a>
+          <span>•</span>
+          <a href="admin.html">Admin Portal</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Admin Logout Confirmation Modal -->
+    <div class="logout-modal" id="adminLogoutModal" aria-hidden="true">
+      <div class="logout-modal__backdrop" data-close-admin-logout-modal></div>
+      <div class="logout-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adminLogoutModalTitle">
+        <div class="logout-modal__header">
+          <h3 id="adminLogoutModalTitle">Logout Confirmation</h3>
+        </div>
+        <div class="logout-modal__content">
+          <p>Are you sure you want to logout?</p>
+        </div>
+        <div class="logout-modal__actions">
+          <button type="button" class="btn btn-secondary" id="adminLogoutCancelBtn">Cancel</button>
+          <button type="button" class="btn" id="adminLogoutConfirmBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase Configuration -->
+    <script>
+      window.__SUPABASE_URL = 'https://wgknnkxfgmkfgwapmnlp.supabase.co';
+      window.__SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indna25ua3hmZ21rZmd3YXBtbmxwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NDI5ODMsImV4cCI6MjA3OTExODk4M30.65dzy4NY6nN6SU2NXQeu5WhPkby4zig9rUAFCBc7UTo';
+    </script>
+    <!-- Load Supabase library first -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    <script>
+      // Initialize admin page functionality from script.js
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          // Setup auth buttons for dashboard page
+          if (typeof setupAdminAuthButtons === 'function') {
+            setupAdminAuthButtons();
+            updateAdminAuthButtons();
+          }
+        });
+      } else {
+        if (typeof setupAdminAuthButtons === 'function') {
+          setupAdminAuthButtons();
+          updateAdminAuthButtons();
+        }
+      }
+    </script>
+    <script src="admin-dashboard.js?v=2"></script>
+  </body>
+</html>
+
